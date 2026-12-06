@@ -16,7 +16,11 @@ public class Program
 
     public static async Task Main(string[] args) // Указаны параметры для запуска из консоли
     {
-        _botClient = new TelegramBotClient("7927427975:AAE1Kmiqn94Ae6wEb0eXcsRJec-874LYLxU"); // Укажите реальный токен
+        var token = Environment.GetEnvironmentVariable("TELEGRAM_BOT_TOKEN");
+        if (string.IsNullOrWhiteSpace(token))
+            throw new InvalidOperationException("Set the TELEGRAM_BOT_TOKEN environment variable before starting the bot.");
+
+        _botClient = new TelegramBotClient(token);
         _receiverOptions = new ReceiverOptions
         {
             AllowedUpdates = new[]
